@@ -7,6 +7,7 @@ import CardGrid from './components/CardGrid'
 import NavBar from './components/NavBar'
 import HeroStats from './components/HeroStats'
 import BudgetFlow from './components/BudgetFlow'
+import ImportModal from './components/ImportModal'
 
 function parseInitialHash(datasets) {
   try {
@@ -28,15 +29,13 @@ function walkDepts(departments, path) {
 }
 
 export default function App() {
-  // eslint-disable-next-line no-unused-vars
-  const [datasets, setDatasets] = useState(CHICAGO) // setDatasets wired in Task 7: ImportModal
+  const [datasets, setDatasets] = useState(CHICAGO)
   const [yearIdx, setYearIdx]   = useState(initialHash.yearIdx)
   const [perCap, setPerCap]     = useState(false)
   const [yoy, setYoy]           = useState(true)
   const [search, setSearch]     = useState('')
   const [hovered, setHovered]   = useState(null)
-  // eslint-disable-next-line no-unused-vars
-  const [importOpen, setImportOpen] = useState(false) // wired in Task 7: ImportModal
+  const [importOpen, setImportOpen] = useState(false)
 
   const curr = useMemo(() => datasets[yearIdx], [datasets, yearIdx])
   const prev = useMemo(() => datasets[yearIdx + 1] ?? null, [datasets, yearIdx])
@@ -104,6 +103,17 @@ export default function App() {
           search={search}
         />
       </div>
+      <ImportModal
+        open={importOpen}
+        onClose={() => setImportOpen(false)}
+        onImport={(sorted) => {
+          setDatasets(sorted)
+          setYearIdx(0)
+          drillTo(0)
+          setSearch('')
+          setImportOpen(false)
+        }}
+      />
     </div>
   )
 }
