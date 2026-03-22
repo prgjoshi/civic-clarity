@@ -10,6 +10,7 @@ function resolveColor(dept) {
 export default function BudgetFlow({ allDepts, visibleDepts, curr, perCap, hovered, onHover, onDrill }) {
   const containerRef = useRef(null)
   const width = useChartWidth(containerRef)
+  const [tooltip, setTooltip] = useState(null)
   const height = Math.max(240, Math.min(520, allDepts.length * 60))
 
   const totalAmount = allDepts.reduce((sum, d) => sum + d.amount, 0)
@@ -23,13 +24,12 @@ export default function BudgetFlow({ allDepts, visibleDepts, curr, perCap, hover
     return { dept, y, blockH }
   })
 
-  const [tooltip, setTooltip] = useState(null)
-
   if (!width) return <div ref={containerRef} style={{ height, width: '100%' }} />
+  if (!totalAmount) return <div ref={containerRef} style={{ height, width: '100%' }} />
 
   return (
     <div ref={containerRef} style={{ position: 'relative', width: '100%', overflow: 'hidden' }}>
-      <svg width={width} height={height} style={{ display: 'block' }}>
+      <svg width={width} height={height} style={{ display: 'block' }} aria-hidden="true">
         {layout.map(({ dept, y, blockH }) => {
           const isVisible = visibleDepts.some(d => d.id === dept.id)
           const isHovered = hovered === dept.id
@@ -110,7 +110,7 @@ export default function BudgetFlow({ allDepts, visibleDepts, curr, perCap, hover
           <div style={{
             position: 'absolute',
             left: 24,
-            top: Math.min(y + blockH / 2 - 40, height - 100),
+            top: Math.max(0, Math.min(y + blockH / 2 - 40, height - 100)),
             background: '#090D1A',
             border: '1px solid #1A2E4A',
             borderRadius: 8,
