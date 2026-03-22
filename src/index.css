@@ -17,3 +17,8 @@ body {
 }
 
 .fade-up { animation: fadeUp 220ms ease both; }
+
+@media (max-width: 600px) {
+  .nav-search { display: none !important; }
+  .nav-pills  { display: none !important; }
+}

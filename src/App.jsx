@@ -77,9 +77,15 @@ export default function App() {
         onImport={() => setImportOpen(true)}
       />
 
-      <div style={{ maxWidth: 1400, margin: '0 auto', paddingTop: 16 }}>
+      <div style={{ maxWidth: 1400, margin: '0 auto', paddingTop: 16, paddingLeft: 'env(safe-area-inset-left)', paddingRight: 'env(safe-area-inset-right)' }}>
         <HeroStats curr={curr} prev={prev} yoy={yoy} perCap={perCap} />
-        <div style={{ margin: '0 0 8px', borderRadius: 8, overflow: 'hidden', border: '1px solid #0F1826', background: '#090D1A' }}>
+        <div style={{ padding: '8px 24px 4px', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+          <h2 style={{ fontFamily: 'DM Serif Display, serif', color: '#CBD5E8', fontSize: 18, margin: 0 }}>
+            {crumbs.length > 0 ? crumbs[crumbs.length - 1].name : `${curr?.city} FY${curr?.year} Budget`}
+          </h2>
+          <span style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: '#2E4170' }}>{curr?.source}</span>
+        </div>
+        <div key={drillPath.join('/')} className="fade-up" style={{ margin: '0 0 8px', borderRadius: 8, overflow: 'hidden', border: '1px solid #0F1826', background: '#090D1A' }}>
           <BudgetFlow
             allDepts={node?.departments ?? []}
             visibleDepts={depts}
@@ -91,17 +97,19 @@ export default function App() {
           />
         </div>
         <BreadcrumbBar crumbs={crumbs} cityName={curr?.city} drillTo={drillTo} />
-        <CardGrid
-          depts={depts}
-          curr={curr}
-          prev={prevNode}
-          perCap={perCap}
-          yoy={yoy}
-          hovered={hovered}
-          onHover={setHovered}
-          onDrill={drill}
-          search={search}
-        />
+        <div key={drillPath.join('/') + search} className="fade-up">
+          <CardGrid
+            depts={depts}
+            curr={curr}
+            prev={prevNode}
+            perCap={perCap}
+            yoy={yoy}
+            hovered={hovered}
+            onHover={setHovered}
+            onDrill={drill}
+            search={search}
+          />
+        </div>
       </div>
       <ImportModal
         open={importOpen}

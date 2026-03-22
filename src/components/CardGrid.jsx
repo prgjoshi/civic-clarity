@@ -17,7 +17,7 @@ export default function CardGrid({ depts, curr, prev, perCap, yoy, hovered, onHo
   return (
     <div style={{
       display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
+      gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
       gap: 16,
       padding: '0 24px 40px',
     }}>
