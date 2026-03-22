@@ -97,7 +97,7 @@ export default function App() {
           />
         </div>
         <BreadcrumbBar crumbs={crumbs} cityName={curr?.city} drillTo={drillTo} />
-        <div key={drillPath.join('/') + search} className="fade-up">
+        <div key={drillPath.join('/') + '|' + search} className="fade-up">
           <CardGrid
             depts={depts}
             curr={curr}
