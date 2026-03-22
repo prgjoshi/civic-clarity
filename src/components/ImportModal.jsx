@@ -1,5 +1,5 @@
 // src/components/ImportModal.jsx
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 const SCHEMA_HINT = `[
   {
@@ -27,7 +27,16 @@ export default function ImportModal({ open, onClose, onImport }) {
   const [text, setText] = useState('')
   const [error, setError] = useState('')
 
-  if (!open) return null
+  useEffect(() => {
+    if (open) { setText(''); setError('') }
+  }, [open])
+
+  useEffect(() => {
+    if (!open) return
+    const handler = (e) => { if (e.key === 'Escape') onClose() }
+    window.addEventListener('keydown', handler)
+    return () => window.removeEventListener('keydown', handler)
+  }, [open, onClose])
 
   const handleImport = () => {
     setError('')
@@ -39,9 +48,14 @@ export default function ImportModal({ open, onClose, onImport }) {
       return
     }
     if (!Array.isArray(parsed)) parsed = [parsed]
-    const valid = parsed.some(d => Array.isArray(d.departments) && d.departments.length > 0)
+    const valid = parsed.every(d =>
+      typeof d.year === 'number' &&
+      typeof d.city === 'string' &&
+      typeof d.totalBudget === 'number' &&
+      Array.isArray(d.departments) && d.departments.length > 0
+    )
     if (!valid) {
-      setError('At least one dataset must have a non-empty departments array.')
+      setError('Each dataset must have year (number), city (string), totalBudget (number), and a non-empty departments array.')
       return
     }
     const sorted = [...parsed].sort((a, b) => b.year - a.year)
@@ -49,6 +63,8 @@ export default function ImportModal({ open, onClose, onImport }) {
     setText('')
     setError('')
   }
+
+  if (!open) return null
 
   return (
     <div
@@ -63,6 +79,9 @@ export default function ImportModal({ open, onClose, onImport }) {
     >
       <div
         onClick={e => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="import-modal-title"
         style={{
           background: '#090D1A',
           border: '1px solid #1A2E4A',
@@ -74,7 +93,7 @@ export default function ImportModal({ open, onClose, onImport }) {
           overflowY: 'auto',
         }}
       >
-        <h2 style={{ fontFamily: 'DM Serif Display, serif', color: '#CBD5E8', margin: '0 0 8px', fontSize: 24 }}>
+        <h2 id="import-modal-title" style={{ fontFamily: 'DM Serif Display, serif', color: '#CBD5E8', margin: '0 0 8px', fontSize: 24 }}>
           Import City Data
         </h2>
         <p style={{ color: '#4F617A', fontSize: 14, margin: '0 0 20px', lineHeight: 1.6 }}>
@@ -90,6 +109,7 @@ export default function ImportModal({ open, onClose, onImport }) {
         </details>
 
         <textarea
+          autoFocus
           value={text}
           onChange={e => setText(e.target.value)}
           placeholder="Paste JSON here…"
