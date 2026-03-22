@@ -1,9 +1,10 @@
 // src/components/NavBar.jsx
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 
 function PillToggle({ label, active, onToggle }) {
   return (
     <button
+      aria-pressed={active}
       onClick={onToggle}
       style={{
         padding: '5px 12px',
@@ -22,15 +23,18 @@ function PillToggle({ label, active, onToggle }) {
   )
 }
 
-export default function NavBar({ datasets, yearIdx, setYearIdx, search, onSearch, perCap, setPerCap, yoy, setYoy, onShare, onImport }) {
+export default function NavBar({ datasets, yearIdx, setYearIdx, search, onSearch, perCap, setPerCap, yoy, setYoy, onImport }) {
   const [copied, setCopied] = useState(false)
+  const timerRef = useRef(null)
 
   const handleShare = () => {
-    navigator.clipboard.writeText(window.location.href)
+    navigator.clipboard.writeText(window.location.href).catch(() => {})
     setCopied(true)
-    setTimeout(() => setCopied(false), 2200)
-    onShare?.()
+    if (timerRef.current) clearTimeout(timerRef.current)
+    timerRef.current = setTimeout(() => setCopied(false), 2200)
   }
+
+  useEffect(() => () => { if (timerRef.current) clearTimeout(timerRef.current) }, [])
 
   return (
     <nav style={{
@@ -52,10 +56,11 @@ export default function NavBar({ datasets, yearIdx, setYearIdx, search, onSearch
       </span>
 
       {/* Year toggles */}
-      <div style={{ display: 'flex', gap: 4 }}>
+      <div role="group" aria-label="Select fiscal year" style={{ display: 'flex', gap: 4 }}>
         {datasets.map((ds, i) => (
           <button
             key={ds.year}
+            aria-pressed={yearIdx === i}
             onClick={() => setYearIdx(i)}
             style={{
               padding: '4px 10px',

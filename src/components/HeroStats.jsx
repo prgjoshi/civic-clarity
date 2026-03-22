@@ -18,6 +18,7 @@ function StatCard({ label, value, sub, accent }) {
 }
 
 export default function HeroStats({ curr, prev, yoy, perCap }) {
+  if (!curr) return null
   const debtDept = curr.departments.find(d => d.id === 'debt-pension')
   const debtPct = debtDept ? pctOf(debtDept.amount, curr.totalBudget) : null
   const totalYoy = yoy ? yoyPct(curr.totalBudget, prev?.totalBudget) : null

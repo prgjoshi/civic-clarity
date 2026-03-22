@@ -19,13 +19,22 @@ function parseInitialHash(datasets) {
 
 const initialHash = parseInitialHash(CHICAGO)
 
+function walkDepts(departments, path) {
+  if (!departments || path.length === 0) return { departments: departments ?? [] }
+  const next = departments.find(d => d.id === path[0])
+  if (!next) return { departments: departments ?? [] }
+  return walkDepts(next.departments ?? [], path.slice(1))
+}
+
 export default function App() {
-  const [datasets, setDatasets] = useState(CHICAGO) // setDatasets used in Task 7: ImportModal
+  // eslint-disable-next-line no-unused-vars
+  const [datasets, setDatasets] = useState(CHICAGO) // setDatasets wired in Task 7: ImportModal
   const [yearIdx, setYearIdx]   = useState(initialHash.yearIdx)
   const [perCap, setPerCap]     = useState(false)
   const [yoy, setYoy]           = useState(true)
   const [search, setSearch]     = useState('')
   const [hovered, setHovered]   = useState(null)
+  // eslint-disable-next-line no-unused-vars
   const [importOpen, setImportOpen] = useState(false) // wired in Task 7: ImportModal
 
   const curr = useMemo(() => datasets[yearIdx], [datasets, yearIdx])
@@ -38,13 +47,6 @@ export default function App() {
   })
 
   // Resolve prev dataset to same drill depth for sub-department YoY
-  function walkDepts(departments, path) {
-    if (!departments || path.length === 0) return { departments: departments ?? [] }
-    const next = departments.find(d => d.id === path[0])
-    if (!next) return { departments: departments ?? [] }
-    return walkDepts(next.departments ?? [], path.slice(1))
-  }
-
   const prevNode = useMemo(() => {
     if (!prev) return null
     return walkDepts(prev.departments, drillPath)
