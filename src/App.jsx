@@ -6,6 +6,7 @@ import BreadcrumbBar from './components/BreadcrumbBar'
 import CardGrid from './components/CardGrid'
 import NavBar from './components/NavBar'
 import HeroStats from './components/HeroStats'
+import BudgetFlow from './components/BudgetFlow'
 
 function parseInitialHash(datasets) {
   try {
@@ -79,6 +80,17 @@ export default function App() {
 
       <div style={{ maxWidth: 1400, margin: '0 auto', paddingTop: 16 }}>
         <HeroStats curr={curr} prev={prev} yoy={yoy} perCap={perCap} />
+        <div style={{ margin: '0 0 8px', borderRadius: 8, overflow: 'hidden', border: '1px solid #0F1826', background: '#090D1A' }}>
+          <BudgetFlow
+            allDepts={node?.departments ?? []}
+            visibleDepts={depts}
+            curr={curr}
+            perCap={perCap}
+            hovered={hovered}
+            onHover={setHovered}
+            onDrill={drill}
+          />
+        </div>
         <BreadcrumbBar crumbs={crumbs} cityName={curr?.city} drillTo={drillTo} />
         <CardGrid
           depts={depts}
