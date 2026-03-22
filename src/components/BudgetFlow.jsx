@@ -46,7 +46,7 @@ export default function BudgetFlow({ allDepts, visibleDepts, curr, perCap, hover
                 width={width}
                 height={Math.max(blockH - 1, 1)}
                 fill={color}
-                fillOpacity={isHovered ? 0.25 : 0.15}
+                fillOpacity={isHovered ? 0.55 : 0.15}
                 style={{ transition: 'fill-opacity 140ms', cursor: isDrillable ? 'pointer' : 'default', opacity }}
                 onClick={() => isDrillable && onDrill(dept.id)}
                 onMouseEnter={() => { onHover(dept.id); setTooltip(dept.id) }}
@@ -59,7 +59,7 @@ export default function BudgetFlow({ allDepts, visibleDepts, curr, perCap, hover
                 width={3}
                 height={Math.max(blockH - 1, 1)}
                 fill={color}
-                style={{ opacity, pointerEvents: 'none' }}
+                style={{ pointerEvents: 'none' }}
               />
               {/* Label — only if block is tall enough */}
               {blockH >= 40 && (
@@ -127,7 +127,7 @@ export default function BudgetFlow({ allDepts, visibleDepts, curr, perCap, hover
               {pctOf(dept.amount, curr.totalBudget)} of total budget
             </div>
             {isDrillable && (
-              <div style={{ fontSize: 11, color: '#2E4170', marginTop: 6 }}>Click to drill down ›</div>
+              <div style={{ fontSize: 11, color: '#778CA3', marginTop: 6 }}>Click to drill down ›</div>
             )}
           </div>
         )
