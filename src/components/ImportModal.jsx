@@ -1,5 +1,5 @@
 // src/components/ImportModal.jsx
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 
 const SCHEMA_HINT = `[
   {
@@ -27,11 +27,11 @@ export default function ImportModal({ open, onClose, onImport }) {
   const [text, setText] = useState('')
   const [error, setError] = useState('')
 
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     setText('')
     setError('')
     onClose()
-  }
+  }, [onClose])
 
   useEffect(() => {
     if (!open) return
