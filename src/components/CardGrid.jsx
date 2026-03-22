@@ -1,9 +1,5 @@
 // src/components/CardGrid.jsx
-import { fmt, pctOf, yoyPct } from '../utils/format'
-
-function resolveColor(dept) {
-  return dept.color || '#778CA3'
-}
+import { fmt, pctOf, yoyPct, deptColor } from '../utils/format'
 
 export default function CardGrid({ depts, curr, prev, perCap, yoy, hovered, onHover, onDrill, search }) {
   if (depts.length === 0) {
@@ -27,7 +23,7 @@ export default function CardGrid({ depts, curr, prev, perCap, yoy, hovered, onHo
         const prevDept = prev?.departments.find(d => d.id === dept.id)
         const yoyVal = yoy ? yoyPct(dept.amount, prevDept?.amount) : null
         const pct = Math.max(0, parseFloat(pctOf(dept.amount, curr.totalBudget)) || 0)
-        const color = resolveColor(dept)
+        const color = deptColor(dept)
 
         return (
           <div

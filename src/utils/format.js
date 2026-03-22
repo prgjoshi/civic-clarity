@@ -19,3 +19,7 @@ export function yoyPct(current, prior) {
   if (prior == null || prior === 0) return null
   return ((current - prior) / prior) * 100
 }
+
+export function deptColor(dept) {
+  return dept.color || '#778CA3'
+}

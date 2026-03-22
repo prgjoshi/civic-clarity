@@ -1,11 +1,7 @@
 // src/components/BudgetFlow.jsx
 import { useRef, useState } from 'react'
 import { useChartWidth } from '../hooks/useChartWidth'
-import { fmt, pctOf } from '../utils/format'
-
-function resolveColor(dept) {
-  return dept.color || '#778CA3'
-}
+import { fmt, pctOf, deptColor } from '../utils/format'
 
 export default function BudgetFlow({ allDepts, visibleDepts, curr, perCap, hovered, onHover, onDrill }) {
   const containerRef = useRef(null)
@@ -32,7 +28,7 @@ export default function BudgetFlow({ allDepts, visibleDepts, curr, perCap, hover
           const isVisible = visibleDepts.some(d => d.id === dept.id)
           const isHovered = hovered === dept.id
           const isDrillable = (dept.departments?.length ?? 0) > 0
-          const color = resolveColor(dept)
+          const color = deptColor(dept)
           const opacity = visibleDepts.length === allDepts.length ? 1 : (isVisible ? 1 : 0.25)
 
           return (
