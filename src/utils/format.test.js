@@ -36,10 +36,25 @@ describe('fmt — per capita', () => {
   })
 })
 
+describe('fmt — tier boundary rounding', () => {
+  it('promotes 999.5M+ to B tier to avoid showing $1000.0M', () => {
+    expect(fmt(999_500_000)).toBe('$1.00B')
+  })
+  it('keeps 994M in M tier', () => {
+    expect(fmt(994_000_000)).toBe('$994.0M')
+  })
+})
+
 describe('pctOf', () => {
   it('returns one-decimal percentage string', () => {
     expect(pctOf(3_220_000_000, 16_770_000_000)).toBe('19.2%')
     expect(pctOf(500, 1000)).toBe('50.0%')
+  })
+})
+
+describe('pctOf — edge cases', () => {
+  it('returns — when total is 0', () => {
+    expect(pctOf(0, 0)).toBe('—')
   })
 })
 
