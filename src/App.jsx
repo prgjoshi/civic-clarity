@@ -18,22 +18,35 @@ function parseInitialHash(datasets) {
 const initialHash = parseInitialHash(CHICAGO)
 
 export default function App() {
-  const [datasets, setDatasets] = useState(CHICAGO)
+  const [datasets, setDatasets] = useState(CHICAGO) // setDatasets used in Task 7: ImportModal
   const [yearIdx, setYearIdx]   = useState(initialHash.yearIdx)
   const [perCap, setPerCap]     = useState(false)
   const [yoy, setYoy]           = useState(true)
   const [search, setSearch]     = useState('')
   const [hovered, setHovered]   = useState(null)
-  const [importOpen, setImportOpen] = useState(false)
+  const [importOpen, setImportOpen] = useState(false) // wired in Task 7: ImportModal
 
   const curr = useMemo(() => datasets[yearIdx], [datasets, yearIdx])
   const prev = useMemo(() => datasets[yearIdx + 1] ?? null, [datasets, yearIdx])
 
   const { drillPath, drill, drillTo, node, crumbs } = useDrillPath({
     curr,
-    onClearSearch: () => setSearch(''),
+    onClearSearch: () => { setSearch(''); setHovered(null) },
     initialPath: initialHash.path,
   })
+
+  // Resolve prev dataset to same drill depth for sub-department YoY
+  function walkDepts(departments, path) {
+    if (!departments || path.length === 0) return { departments: departments ?? [] }
+    const next = departments.find(d => d.id === path[0])
+    if (!next) return { departments: departments ?? [] }
+    return walkDepts(next.departments ?? [], path.slice(1))
+  }
+
+  const prevNode = useMemo(() => {
+    if (!prev) return null
+    return walkDepts(prev.departments, drillPath)
+  }, [prev, drillPath])
 
   const depts = useMemo(() => {
     const kids = node?.departments ?? []
@@ -57,7 +70,7 @@ export default function App() {
       <CardGrid
         depts={depts}
         curr={curr}
-        prev={prev}
+        prev={prevNode}
         perCap={perCap}
         yoy={yoy}
         hovered={hovered}

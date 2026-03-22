@@ -23,10 +23,10 @@ export default function CardGrid({ depts, curr, prev, perCap, yoy, hovered, onHo
     }}>
       {depts.map(dept => {
         const isHovered = hovered === dept.id
-        const isDrillable = dept.departments.length > 0
+        const isDrillable = (dept.departments?.length ?? 0) > 0
         const prevDept = prev?.departments.find(d => d.id === dept.id)
         const yoyVal = yoy ? yoyPct(dept.amount, prevDept?.amount) : null
-        const pct = parseFloat(pctOf(dept.amount, curr.totalBudget))
+        const pct = Math.max(0, parseFloat(pctOf(dept.amount, curr.totalBudget)) || 0)
         const color = resolveColor(dept)
 
         return (
@@ -45,7 +45,7 @@ export default function CardGrid({ depts, curr, prev, perCap, yoy, hovered, onHo
               cursor: isDrillable ? 'pointer' : 'default',
               transform: isHovered ? 'translateY(-1px)' : 'none',
               boxShadow: isHovered ? '0 4px 20px rgba(0,0,0,.4)' : 'none',
-              transition: 'all 140ms',
+              transition: 'transform 140ms, box-shadow 140ms, border-color 140ms',
             }}
           >
             {/* Row 1: icon, name, amount, YoY */}
@@ -93,7 +93,7 @@ export default function CardGrid({ depts, curr, prev, perCap, yoy, hovered, onHo
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: '#4F617A' }}>
                 <span style={{ fontFamily: 'Space Mono, monospace' }}>{pctOf(dept.amount, curr.totalBudget)} of total</span>
-                <span>{dept.departments.length > 0 ? `${dept.departments.length} sub-items` : 'leaf'}</span>
+                <span>{(dept.departments?.length ?? 0) > 0 ? `${dept.departments?.length} sub-items` : 'leaf'}</span>
               </div>
             </div>
           </div>
