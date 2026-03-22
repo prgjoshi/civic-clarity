@@ -4,6 +4,8 @@ import { CHICAGO } from './data/chicago'
 import { useDrillPath } from './hooks/useDrillPath'
 import BreadcrumbBar from './components/BreadcrumbBar'
 import CardGrid from './components/CardGrid'
+import NavBar from './components/NavBar'
+import HeroStats from './components/HeroStats'
 
 function parseInitialHash(datasets) {
   try {
@@ -60,24 +62,34 @@ export default function App() {
 
   return (
     <div style={{ minHeight: '100vh', background: '#060A12' }}>
-      {/* Placeholder nav — replaced in Task 5 */}
-      <div style={{ height: 54, background: '#090D1A', borderBottom: '1px solid #0F1826', display: 'flex', alignItems: 'center', padding: '0 24px' }}>
-        <span style={{ fontFamily: 'DM Serif Display, serif', color: '#E8C06A', fontSize: 22 }}>CivicLedger</span>
-      </div>
-
-      <BreadcrumbBar crumbs={crumbs} cityName={curr?.city} drillTo={drillTo} />
-
-      <CardGrid
-        depts={depts}
-        curr={curr}
-        prev={prevNode}
-        perCap={perCap}
-        yoy={yoy}
-        hovered={hovered}
-        onHover={setHovered}
-        onDrill={drill}
+      <NavBar
+        datasets={datasets}
+        yearIdx={yearIdx}
+        setYearIdx={setYearIdx}
         search={search}
+        onSearch={setSearch}
+        perCap={perCap}
+        setPerCap={setPerCap}
+        yoy={yoy}
+        setYoy={setYoy}
+        onImport={() => setImportOpen(true)}
       />
+
+      <div style={{ maxWidth: 1400, margin: '0 auto', paddingTop: 16 }}>
+        <HeroStats curr={curr} prev={prev} yoy={yoy} perCap={perCap} />
+        <BreadcrumbBar crumbs={crumbs} cityName={curr?.city} drillTo={drillTo} />
+        <CardGrid
+          depts={depts}
+          curr={curr}
+          prev={prevNode}
+          perCap={perCap}
+          yoy={yoy}
+          hovered={hovered}
+          onHover={setHovered}
+          onDrill={drill}
+          search={search}
+        />
+      </div>
     </div>
   )
 }
