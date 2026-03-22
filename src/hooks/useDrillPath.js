@@ -4,7 +4,7 @@ function walkPath(departments, path) {
   if (path.length === 0) return { departments }
   const next = departments.find(d => d.id === path[0])
   if (!next) return { departments }
-  return walkPath(next.departments, path.slice(1))
+  return walkPath(next.departments ?? [], path.slice(1))
 }
 
 export function useDrillPath({ curr, onClearSearch, initialPath = [] }) {
@@ -39,7 +39,7 @@ export function useDrillPath({ curr, onClearSearch, initialPath = [] }) {
       const dept = depts.find(d => d.id === id)
       if (!dept) break
       result.push({ id: dept.id, name: dept.name })
-      depts = dept.departments
+      depts = dept.departments ?? []
     }
     return result
   }, [curr, drillPath])
