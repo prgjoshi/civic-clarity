@@ -46,6 +46,11 @@ export default function App() {
     initialPath: initialHash.path,
   })
 
+  const handleSetYearIdx = (idx) => {
+    setYearIdx(idx)
+    drillTo(0)
+  }
+
   // Resolve prev dataset to same drill depth for sub-department YoY
   const prevNode = useMemo(() => {
     if (!prev) return null
@@ -67,7 +72,7 @@ export default function App() {
       <NavBar
         datasets={datasets}
         yearIdx={yearIdx}
-        setYearIdx={setYearIdx}
+        setYearIdx={handleSetYearIdx}
         search={search}
         onSearch={setSearch}
         perCap={perCap}

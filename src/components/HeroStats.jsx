@@ -37,7 +37,7 @@ export default function HeroStats({ curr, prev, yoy, perCap }) {
       <StatCard
         label="Per Resident"
         value={fmt(curr.totalBudget, true, curr.population)}
-        sub={`Population: ${curr.population.toLocaleString()}`}
+        sub={`Population: ${curr.population ? curr.population.toLocaleString() : 'N/A'}`}
       />
       <StatCard
         label="Top Departments"

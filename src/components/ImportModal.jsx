@@ -27,16 +27,18 @@ export default function ImportModal({ open, onClose, onImport }) {
   const [text, setText] = useState('')
   const [error, setError] = useState('')
 
-  useEffect(() => {
-    if (open) { setText(''); setError('') }
-  }, [open])
+  const handleClose = () => {
+    setText('')
+    setError('')
+    onClose()
+  }
 
   useEffect(() => {
     if (!open) return
-    const handler = (e) => { if (e.key === 'Escape') onClose() }
+    const handler = (e) => { if (e.key === 'Escape') handleClose() }
     window.addEventListener('keydown', handler)
     return () => window.removeEventListener('keydown', handler)
-  }, [open, onClose])
+  }, [open, handleClose])
 
   const handleImport = () => {
     setError('')
@@ -68,7 +70,7 @@ export default function ImportModal({ open, onClose, onImport }) {
 
   return (
     <div
-      onClick={onClose}
+      onClick={handleClose}
       style={{
         position: 'fixed', inset: 0, zIndex: 200,
         background: 'rgba(6,10,18,0.85)',
@@ -135,7 +137,7 @@ export default function ImportModal({ open, onClose, onImport }) {
 
         <div style={{ display: 'flex', gap: 10, marginTop: 16, justifyContent: 'flex-end' }}>
           <button
-            onClick={onClose}
+            onClick={handleClose}
             style={{ padding: '8px 18px', borderRadius: 6, border: '1px solid #0F1826', background: 'transparent', color: '#4F617A', cursor: 'pointer' }}
           >
             Cancel

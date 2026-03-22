@@ -16,13 +16,11 @@ export default function BudgetFlow({ allDepts, visibleDepts, curr, perCap, hover
   const totalAmount = allDepts.reduce((sum, d) => sum + d.amount, 0)
 
   // Build layout: y position and block height for each dept
-  let yOffset = 0
-  const layout = allDepts.map(dept => {
-    const blockH = (dept.amount / totalAmount) * height
-    const y = yOffset
-    yOffset += blockH
-    return { dept, y, blockH }
-  })
+  const layout = allDepts.reduce((acc, dept) => {
+    const blockH = totalAmount ? (dept.amount / totalAmount) * height : 0
+    const y = acc.length > 0 ? acc[acc.length - 1].y + acc[acc.length - 1].blockH : 0
+    return [...acc, { dept, y, blockH }]
+  }, [])
 
   if (!width) return <div ref={containerRef} style={{ height, width: '100%' }} />
   if (!totalAmount) return <div ref={containerRef} style={{ height, width: '100%' }} />
